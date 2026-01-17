@@ -203,14 +203,32 @@ class BotClient {
         }
     }
 
+    fun sendText(text: String) {
+        localDataChannel?.let { channel ->
+            executor.submit {
+                try {
+                    val buffer = ByteBuffer.wrap(text.toByteArray(StandardCharsets.UTF_8))
+                    channel.send(RTCDataChannelBuffer(buffer, false))
+                    logger.info("Bot sent text: $text")
+                } catch (e: Exception) {
+                    logger.severe("Failed to send text: ${e.message}")
+                }
+            }
+        }
+                ?: logger.warning("DataChannel is not open.")
+    }
+
     private fun sendWelcomeMessage(channel: RTCDataChannel) {
         executor.submit {
-            Thread.sleep(1000)
-            val msg = "안녕하세요 저는 익시오 비서입니다."
-            val buffer = ByteBuffer.wrap(msg.toByteArray(StandardCharsets.UTF_8))
-            val dataBuffer = RTCDataChannelBuffer(buffer, false)
-            channel.send(dataBuffer)
-            logger.info("Bot sent welcome message on channel ${channel.label}: $msg")
+            try {
+                Thread.sleep(1000)
+                val msg = "안녕하세요 저는 익시오 비서 아이유 입니다."
+                val buffer = ByteBuffer.wrap(msg.toByteArray(StandardCharsets.UTF_8))
+                channel.send(RTCDataChannelBuffer(buffer, false))
+                logger.info("Bot sent welcome message: $msg")
+            } catch (e: Exception) {
+                logger.severe("Failed to send welcome message: ${e.message}")
+            }
         }
     }
 }

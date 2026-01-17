@@ -31,6 +31,12 @@ class SignalingApplication(
                             }
                         } else if (line == "q") {
                             kotlin.system.exitProcess(0)
+                        } else {
+                            // Treat any other input as text to send via DataChannel
+                            if (line.isNotEmpty()) {
+                                println("📤 Sending text: $line")
+                                botClient.sendText(line)
+                            }
                         }
                     }
                 }

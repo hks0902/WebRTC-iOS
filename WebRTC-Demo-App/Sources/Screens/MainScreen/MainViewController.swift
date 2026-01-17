@@ -188,6 +188,7 @@ class MainViewController: UIViewController {
     private var incomingCallView: UIView?
     private var connectedCallView: UIView?
     private var dialerCallView: UIView?  // New Dialer View
+    private var messageLabel: UILabel?
     private var timerLabel: UILabel?
     private var callTimer: Timer?
     private var callDuration: Int = 0
@@ -354,6 +355,15 @@ class MainViewController: UIViewController {
         timerLabel.translatesAutoresizingMaskIntoConstraints = false
         self.timerLabel = timerLabel
 
+        let msgLabel = UILabel()
+        msgLabel.text = "대화 대기중..."
+        msgLabel.textColor = .yellow
+        msgLabel.font = UIFont.systemFont(ofSize: 18)
+        msgLabel.textAlignment = .center
+        msgLabel.numberOfLines = 0
+        msgLabel.translatesAutoresizingMaskIntoConstraints = false
+        self.messageLabel = msgLabel
+
         let endButton = UIButton(type: .system)
         endButton.setTitle("종료", for: .normal)
         endButton.backgroundColor = .red
@@ -364,6 +374,7 @@ class MainViewController: UIViewController {
 
         connectedView.addSubview(connectedNameLabel)
         connectedView.addSubview(timerLabel)
+        connectedView.addSubview(msgLabel)
         connectedView.addSubview(endButton)
 
         NSLayoutConstraint.activate([
@@ -373,6 +384,11 @@ class MainViewController: UIViewController {
 
             timerLabel.topAnchor.constraint(equalTo: connectedNameLabel.bottomAnchor, constant: 20),
             timerLabel.centerXAnchor.constraint(equalTo: connectedView.centerXAnchor),
+
+            msgLabel.topAnchor.constraint(equalTo: timerLabel.bottomAnchor, constant: 20),
+            msgLabel.leadingAnchor.constraint(equalTo: connectedView.leadingAnchor, constant: 20),
+            msgLabel.trailingAnchor.constraint(
+                equalTo: connectedView.trailingAnchor, constant: -20),
 
             endButton.bottomAnchor.constraint(
                 equalTo: connectedView.safeAreaLayoutGuide.bottomAnchor, constant: -50),
@@ -538,13 +554,15 @@ extension MainViewController: WebRTCClientDelegate {
     func webRTCClient(_ client: WebRTCClient, didReceiveData data: Data) {
         DispatchQueue.main.async {
             if let message = String(data: data, encoding: .utf8) {
+                // Update UI for debugging
+                self.messageLabel?.text = message
+
                 // Speak message if connected
+                print("Received message: \(message)")
                 if self.callState == .connected {
                     self.speak(text: message)
                 } else {
-                    // Fallback for debugging
-                    print("Received message in state \(self.callState): \(message)")
-                    // Maybe just speak it anyway for demo? Yes.
+                    print("Received message in state \(self.callState), forcing speak")
                     self.speak(text: message)
                 }
             }
