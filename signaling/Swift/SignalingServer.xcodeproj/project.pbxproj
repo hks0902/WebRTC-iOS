@@ -3,13 +3,22 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 50;
+	objectVersion = 54;
 	objects = {
 
 /* Begin PBXBuildFile section */
 		2F7EBC4822DCE7B90015B46E /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F7EBC4722DCE7B90015B46E /* main.swift */; };
 		2FCB9BD522DD05F400067FBB /* WebSocketClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FCB9BD422DD05F400067FBB /* WebSocketClient.swift */; };
 		2FCB9BD722DD0FC800067FBB /* WebSocketServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FCB9BD622DD0FC800067FBB /* WebSocketServer.swift */; };
+		D19DE99B2F1B6EDE0051946B /* WebRTC in Frameworks */ = {isa = PBXBuildFile; productRef = D19DE99A2F1B6EDE0051946B /* WebRTC */; };
+		D19DE9A52F1B6F7A0051946B /* WebRTCClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = D19DE9A12F1B6F7A0051946B /* WebRTCClient.swift */; };
+		D19DE9A62F1B6F7A0051946B /* BotClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = D19DE99C2F1B6F7A0051946B /* BotClient.swift */; };
+		D19DE9A72F1B6F7A0051946B /* NativeWebSocket.swift in Sources */ = {isa = PBXBuildFile; fileRef = D19DE99E2F1B6F7A0051946B /* NativeWebSocket.swift */; };
+		D19DE9A82F1B6F7A0051946B /* SignalingClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = D19DE99F2F1B6F7A0051946B /* SignalingClient.swift */; };
+		D19DE9A92F1B6F7A0051946B /* WebSocketProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = D19DE9A22F1B6F7A0051946B /* WebSocketProvider.swift */; };
+		D19DE9AA2F1B6F7A0051946B /* Message.swift in Sources */ = {isa = PBXBuildFile; fileRef = D19DE99D2F1B6F7A0051946B /* Message.swift */; };
+		D19DE9AD2F1B6FDF0051946B /* IceCandidate.swift in Sources */ = {isa = PBXBuildFile; fileRef = D19DE9AB2F1B6FDF0051946B /* IceCandidate.swift */; };
+		D19DE9AE2F1B6FDF0051946B /* SessionDescription.swift in Sources */ = {isa = PBXBuildFile; fileRef = D19DE9AC2F1B6FDF0051946B /* SessionDescription.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -30,6 +39,15 @@
 		2FCB9BD422DD05F400067FBB /* WebSocketClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebSocketClient.swift; sourceTree = "<group>"; };
 		2FCB9BD622DD0FC800067FBB /* WebSocketServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebSocketServer.swift; sourceTree = "<group>"; };
 		2FCB9BD822DD13D800067FBB /* Makefile */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.make; path = Makefile; sourceTree = "<group>"; };
+		D19DE99C2F1B6F7A0051946B /* BotClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BotClient.swift; sourceTree = "<group>"; };
+		D19DE99D2F1B6F7A0051946B /* Message.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Message.swift; sourceTree = "<group>"; };
+		D19DE99E2F1B6F7A0051946B /* NativeWebSocket.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeWebSocket.swift; sourceTree = "<group>"; };
+		D19DE99F2F1B6F7A0051946B /* SignalingClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignalingClient.swift; sourceTree = "<group>"; };
+		D19DE9A02F1B6F7A0051946B /* SignalingServer.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = SignalingServer.xcodeproj; sourceTree = "<group>"; };
+		D19DE9A12F1B6F7A0051946B /* WebRTCClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebRTCClient.swift; sourceTree = "<group>"; };
+		D19DE9A22F1B6F7A0051946B /* WebSocketProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebSocketProvider.swift; sourceTree = "<group>"; };
+		D19DE9AB2F1B6FDF0051946B /* IceCandidate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IceCandidate.swift; sourceTree = "<group>"; };
+		D19DE9AC2F1B6FDF0051946B /* SessionDescription.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionDescription.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -37,6 +55,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D19DE99B2F1B6EDE0051946B /* WebRTC in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -46,6 +65,15 @@
 		2F7EBC3B22DCE7B90015B46E = {
 			isa = PBXGroup;
 			children = (
+				D19DE9AB2F1B6FDF0051946B /* IceCandidate.swift */,
+				D19DE9AC2F1B6FDF0051946B /* SessionDescription.swift */,
+				D19DE99C2F1B6F7A0051946B /* BotClient.swift */,
+				D19DE99D2F1B6F7A0051946B /* Message.swift */,
+				D19DE99E2F1B6F7A0051946B /* NativeWebSocket.swift */,
+				D19DE99F2F1B6F7A0051946B /* SignalingClient.swift */,
+				D19DE9A02F1B6F7A0051946B /* SignalingServer.xcodeproj */,
+				D19DE9A12F1B6F7A0051946B /* WebRTCClient.swift */,
+				D19DE9A22F1B6F7A0051946B /* WebSocketProvider.swift */,
 				2F7EBC4722DCE7B90015B46E /* main.swift */,
 				2FCB9BD622DD0FC800067FBB /* WebSocketServer.swift */,
 				2FCB9BD422DD05F400067FBB /* WebSocketClient.swift */,
@@ -59,6 +87,11 @@
 			children = (
 				2F7EBC4422DCE7B90015B46E /* SignalingServer */,
 			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		D19DE9A32F1B6F7A0051946B /* Products */ = {
+			isa = PBXGroup;
 			name = Products;
 			sourceTree = "<group>";
 		};
@@ -106,8 +139,17 @@
 				Base,
 			);
 			mainGroup = 2F7EBC3B22DCE7B90015B46E;
+			packageReferences = (
+				D19DE9992F1B6EDE0051946B /* XCRemoteSwiftPackageReference "WebRTC" */,
+			);
 			productRefGroup = 2F7EBC4522DCE7B90015B46E /* Products */;
 			projectDirPath = "";
+			projectReferences = (
+				{
+					ProductGroup = D19DE9A32F1B6F7A0051946B /* Products */;
+					ProjectRef = D19DE9A02F1B6F7A0051946B /* SignalingServer.xcodeproj */;
+				},
+			);
 			projectRoot = "";
 			targets = (
 				2F7EBC4322DCE7B90015B46E /* SignalingServer */,
@@ -123,6 +165,14 @@
 				2FCB9BD722DD0FC800067FBB /* WebSocketServer.swift in Sources */,
 				2FCB9BD522DD05F400067FBB /* WebSocketClient.swift in Sources */,
 				2F7EBC4822DCE7B90015B46E /* main.swift in Sources */,
+				D19DE9A52F1B6F7A0051946B /* WebRTCClient.swift in Sources */,
+				D19DE9AD2F1B6FDF0051946B /* IceCandidate.swift in Sources */,
+				D19DE9AE2F1B6FDF0051946B /* SessionDescription.swift in Sources */,
+				D19DE9A62F1B6F7A0051946B /* BotClient.swift in Sources */,
+				D19DE9A72F1B6F7A0051946B /* NativeWebSocket.swift in Sources */,
+				D19DE9A82F1B6F7A0051946B /* SignalingClient.swift in Sources */,
+				D19DE9A92F1B6F7A0051946B /* WebSocketProvider.swift in Sources */,
+				D19DE9AA2F1B6F7A0051946B /* Message.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -288,6 +338,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		D19DE9992F1B6EDE0051946B /* XCRemoteSwiftPackageReference "WebRTC" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/stasel/WebRTC";
+			requirement = {
+				kind = exactVersion;
+				version = 137.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		D19DE99A2F1B6EDE0051946B /* WebRTC */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D19DE9992F1B6EDE0051946B /* XCRemoteSwiftPackageReference "WebRTC" */;
+			productName = WebRTC;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 2F7EBC3C22DCE7B90015B46E /* Project object */;
 }
